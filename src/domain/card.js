@@ -30,7 +30,25 @@ export const getCardsFromOwnerDb = async (ownerId) => {
 	})
 }
 
-export const createCardDb = async (prompt, answer, hint = "", categoryId, ownerId) => {
+export const searchCardsFromOwnerDb = async (ownerId, { q, categoryId, skip, take }) => {
+	const where = { ownerId }
+	if (categoryId) where.categoryId = categoryId
+	if (q) {
+		where.OR = [
+			{ prompt: { contains: q, mode: "insensitive" } },
+			{ answer: { contains: q, mode: "insensitive" } },
+			{ hint: { contains: q, mode: "insensitive" } }
+		]
+	}
+
+	const [cards, total] = await prisma.$transaction([
+		prisma.card.findMany({ where, orderBy: { id: "asc" }, skip, take }),
+		prisma.card.count({ where })
+	])
+	return { cards, total }
+}
+
+export const createCardDb =async (prompt, answer, hint = "", categoryId, ownerId) => {
 	return await prisma.card.create({
 		data: {
 			prompt,

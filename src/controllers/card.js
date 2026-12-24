@@ -3,6 +3,7 @@ import { getCardsDb,
 	getCardDb,
 	getCardsFromCategoryDb,
 	getCardsFromOwnerDb,
+	searchCardsFromOwnerDb,
 	createCardDb,
 	updateCardDb,
 	updateCardStatsDb,
@@ -44,8 +45,30 @@ export const getOwnCards = async (req, res) => {
 	const userId = req.params.user
 
 	try {
-		const cards = await getCardsFromOwnerDb(userId)
-		return constructDataResponse(res, 200, { cards })
+		const { q, categoryId, page, limit } = req.query
+		const isSearch = [q, categoryId, page, limit].some((v) => v !== undefined)
+
+		// no query params: keep the old behaviour (all cards)
+		if (!isSearch) {
+			const cards = await getCardsFromOwnerDb(userId)
+			return constructDataResponse(res, 200, { cards })
+		}
+
+		const pageNum = Math.max(1, parseInt(page) || 1)
+		const take = Math.min(200, Math.max(1, parseInt(limit) || 50))
+		const trimmed = typeof q === "string" ? q.trim() : ""
+		const category = categoryId !== undefined ? Number(categoryId) : undefined
+		if (category !== undefined && !Number.isInteger(category)) {
+			return constructMessageResponse(res, 400, "categoryId is not a number")
+		}
+
+		const { cards, total } = await searchCardsFromOwnerDb(userId, {
+			q: trimmed || undefined,
+			categoryId: category,
+			skip: (pageNum - 1) * take,
+			take
+		})
+		return constructDataResponse(res, 200, { cards, total, page: pageNum, limit: take })
 	} catch (error) {
 		return constructMessageResponse(res, 500)
 	}
