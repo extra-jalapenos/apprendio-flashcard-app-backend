@@ -10,7 +10,9 @@
     "cleanRestart": "npx prisma migrate reset && npm run dev",
     "lint": "eslint src",
     "lintfix": "eslint src --fix",
-    "resetDemo": "node prisma/resetDemoUser.js"
+    "resetDemo": "node prisma/resetDemoUser.js",
+    "db:backup": "bash scripts/db-backup.sh",
+    "db:restore": "bash scripts/db-restore.sh"
   },
   "prisma": {
     "seed": "node prisma/seed.js"
