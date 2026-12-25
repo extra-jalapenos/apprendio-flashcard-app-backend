@@ -1,7 +1,7 @@
 import { Router } from "express"
 import { getUsers, getUser, getSelf } from "../controllers/user.js"
 import { getOwnCategories, getOwnCategoriesWithCards } from "../controllers/category.js"
-import { getOwnCards, getCardsFromUser } from "../controllers/card.js"
+import { getOwnCards, getOwnCardAnalytics, getCardsFromUser } from "../controllers/card.js"
 import { getOwnStatistics,
 	updateOwnStatistic,
 	updateOwnStatisticForToday,
@@ -21,6 +21,7 @@ router.get("/me", checkToken, getSelf)
 router.get("/:id", checkToken, checkAdminRole, getUser)
 
 router.get("/me/cards", checkToken, getOwnCards)
+router.get("/me/cards/analytics", checkToken, getOwnCardAnalytics)
 router.get("/:id/cards", checkToken, checkAdminRole, getCardsFromUser)
 
 router.get("/me/categories", checkToken, getOwnCategories)

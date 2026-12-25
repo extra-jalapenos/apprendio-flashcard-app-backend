@@ -3,6 +3,7 @@ import { getCardsDb,
 	getCardDb,
 	getCardsFromCategoryDb,
 	getCardsFromOwnerDb,
+	countCardsByLevelForOwnerDb,
 	searchCardsFromOwnerDb,
 	createCardDb,
 	updateCardDb,
@@ -74,7 +75,30 @@ export const getOwnCards = async (req, res) => {
 	}
 }
 
-export const getCardsFromUser = async (req, res) => {
+export const getOwnCardAnalytics = async (req, res) => {
+	const userId = req.params.user
+
+	try {
+		const grouped = await countCardsByLevelForOwnerDb(userId)
+		const counts = new Map(grouped.map((g) => [g.level, g._count._all]))
+
+		const total = grouped.reduce((sum, g) => sum + g._count._all, 0)
+		const levelSum = grouped.reduce((sum, g) => sum + g.level * g._count._all, 0)
+
+		const levels = []
+		for (let level = 0; level <= maxLevel; level++) {
+			const count = counts.get(level) || 0
+			levels.push({ level, count, percent: total ? (count / total) * 100 : 0 })
+		}
+
+		const averageLevel = total ? levelSum / total : 0
+		return constructDataResponse(res, 200, { analytics: { total, averageLevel, levels } })
+	} catch (error) {
+		return constructMessageResponse(res, 500)
+	}
+}
+
+export const getCardsFromUser =async (req, res) => {
 	const ownerId = req.params.id
 
 	const owner = await getUserDb(ownerId)

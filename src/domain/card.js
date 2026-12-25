@@ -30,7 +30,15 @@ export const getCardsFromOwnerDb = async (ownerId) => {
 	})
 }
 
-export const searchCardsFromOwnerDb = async (ownerId, { q, categoryId, skip, take }) => {
+export const countCardsByLevelForOwnerDb = async (ownerId) => {
+	return await prisma.card.groupBy({
+		by: ["level"],
+		where: { ownerId },
+		_count: { _all: true }
+	})
+}
+
+export const searchCardsFromOwnerDb =async (ownerId, { q, categoryId, skip, take }) => {
 	const where = { ownerId }
 	if (categoryId) where.categoryId = categoryId
 	if (q) {
