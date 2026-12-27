@@ -129,12 +129,12 @@ export const getCard = async (req, res) => {
 }
 
 export const createCard = async (req, res) => {
-	const { prompt, answer, hint, categoryId } = req.body
+	const { prompt, answer, hint, categoryId, example, exampleHidden } = req.body
 	if (!prompt || !answer) return constructMessageResponse(res, 400, "missing fields in query")
 
 	const userId = req.params.user
 	try {
-		const card = await createCardDb(prompt, answer, hint, categoryId, userId)
+		const card = await createCardDb(prompt, answer, hint, categoryId, userId, example, exampleHidden)
 		return constructDataResponse(res, 201, { card })
 	} catch (error) {
 		console.log(error)
@@ -153,8 +153,8 @@ export const updateCard = async (req, res) => {
 		const userId = req.params.user
 		if (existingCard.ownerId !== userId) return constructMessageResponse(res, 401)
 
-		const { prompt, answer, hint, level, repetitions, categoryId, lastAskedAt } = req.body
-		const card = await updateCardDb(id, prompt, answer, hint, level, repetitions, categoryId, lastAskedAt)
+		const { prompt, answer, hint, level, repetitions, categoryId, lastAskedAt, example, exampleHidden } = req.body
+		const card = await updateCardDb(id, prompt, answer, hint, level, repetitions, categoryId, lastAskedAt, example, exampleHidden)
 		return constructDataResponse(res, 200, { card })
 	} catch (error) {
 		console.log(error)

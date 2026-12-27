@@ -56,12 +56,14 @@ export const searchCardsFromOwnerDb =async (ownerId, { q, categoryId, skip, take
 	return { cards, total }
 }
 
-export const createCardDb =async (prompt, answer, hint = "", categoryId, ownerId) => {
+export const createCardDb =async (prompt, answer, hint = "", categoryId, ownerId, example, exampleHidden) => {
 	return await prisma.card.create({
 		data: {
 			prompt,
 			answer,
 			hint,
+			example,
+			exampleHidden,
 			category: {
 				connect: {
 					id: categoryId
@@ -76,7 +78,7 @@ export const createCardDb =async (prompt, answer, hint = "", categoryId, ownerId
 	})
 }
 
-export const updateCardDb = async (id, prompt, answer, hint, level, repetitions, categoryId, lastAskedAt) => {
+export const updateCardDb = async (id, prompt, answer, hint, level, repetitions, categoryId, lastAskedAt, example, exampleHidden) => {
 	return await prisma.card.update({
 		where: {
 			id
@@ -85,6 +87,8 @@ export const updateCardDb = async (id, prompt, answer, hint, level, repetitions,
 			prompt,
 			answer,
 			hint,
+			example,
+			exampleHidden,
 			level,
 			repetitions,
 			categoryId,

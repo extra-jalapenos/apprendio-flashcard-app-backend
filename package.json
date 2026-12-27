@@ -12,7 +12,9 @@
     "lintfix": "eslint src --fix",
     "resetDemo": "node prisma/resetDemoUser.js",
     "db:backup": "bash scripts/db-backup.sh",
-    "db:restore": "bash scripts/db-restore.sh"
+    "db:restore": "bash scripts/db-restore.sh",
+    "cards:export": "node scripts/cards-export.js",
+    "cards:apply": "node scripts/cards-apply.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

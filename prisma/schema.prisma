@@ -59,19 +59,21 @@ model Category {
 }
 
 model Card {
-  id          Int       @id @default(autoincrement())
-  ownerId     String
-  owner       User      @relation(fields: [ownerId], references: [id])
-  categoryId  Int
-  category    Category  @relation(fields: [categoryId], references: [id])
-  prompt      String
-  answer      String
-  hint        String?
-  level       Int       @default(0)
-  repetitions Int       @default(0)
-  lastAskedAt DateTime?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  id            Int       @id @default(autoincrement())
+  ownerId       String
+  owner         User      @relation(fields: [ownerId], references: [id])
+  categoryId    Int
+  category      Category  @relation(fields: [categoryId], references: [id])
+  prompt        String
+  answer        String
+  hint          String?
+  example       String?
+  exampleHidden String?
+  level         Int       @default(0)
+  repetitions   Int       @default(0)
+  lastAskedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 
   @@index([ownerId])
   @@index([categoryId])
