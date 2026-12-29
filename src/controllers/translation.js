@@ -20,6 +20,7 @@ export const getTranslationSuggestions = async (req, res) => {
 		if (suggestions.translations.length === 0) {
 			return constructMessageResponse(res, 404, "no translations found")
 		}
+		console.log(suggestions)
 		return constructDataResponse(res, 200, suggestions)
 	} catch (error) {
 		console.log("dictcc error", error.message)
