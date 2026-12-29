@@ -9,6 +9,7 @@ import categoryRouter from "./routers/category.js"
 import cardRouter from "./routers/card.js"
 import statisticRouter from "./routers/statistic.js"
 import templateRouter from "./routers/template.js"
+import translationRouter from "./routers/translation.js"
 
 const app = express()
 app.disable("x-powered-by")
@@ -25,6 +26,7 @@ app.use("/categories", categoryRouter)
 app.use("/cards", cardRouter)
 app.use("/statistics", statisticRouter)
 app.use("/templates", templateRouter)
+app.use("/translations", translationRouter)
 
 app.get("/hello", (_, res) => {
 	res.status(200).json({
