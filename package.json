@@ -30,6 +30,9 @@
   ],
   "author": "Rebecca Noy",
   "license": "ISC",
+  "engines": {
+    "node": ">=20.18.1"
+  },
   "bugs": {
     "url": "https://github.com/AllyDouillette/backend-personal-project/issues"
   },
